@@ -1,0 +1,65 @@
+# Hardware list: hand gesture sensor
+
+Checklist for the first build in this repo: a hand gesture sensor, an IMU on the hand or wrist feeding a small model on the STM32F407 Discovery. Tick items off as they arrive and as the build comes together.
+
+Status: `[ ]` still to buy, `[~]` ordered, `[x]` have it. Part names and specs are from memory: check specs and availability before buying.
+
+## Already have
+
+- [x] STM32F407G-DISC1 Discovery board
+- [x] Kingst LA1010 logic analyzer
+- [x] USB-serial adapter (UART console)
+- [x] ADXL345 accelerometer breakout (accelerometer only, no gyroscope)
+- [x] BMP280 breakout
+- [x] SD card module
+
+## Bench tools
+
+- [~] Soldering station: Hakko FX888DX-010. Ordered 2026-12-03, arriving 2026-12-07
+- [~] Multimeter: Klein Tools MM325. Ordered 2026-12-03, arriving 2026-12-07
+- [ ] Rosin-core solder, 0.6 to 0.8 mm
+- [ ] No-clean flux pen
+- [ ] Brass-wool tip cleaner
+- [ ] Flush cutters
+- [ ] Wire strippers, 22 to 26 AWG
+- [ ] Fine-tip tweezers
+- [ ] Helping hands or PCB vise
+- [ ] Safety glasses
+- [ ] Fume extractor or small fan
+- [ ] Solder wick
+- [ ] Solder sucker
+- [ ] A few scrap perfboards to practice on
+
+## Sensor and wiring
+
+- [ ] IMU breakout with accelerometer and gyroscope: LSM6DSOX (MPU6050 is the cheaper, older alternative)
+- [ ] Two 2x25 female headers, 2.54 mm pitch (for the plug-on perfboard)
+- [ ] Double-sided plated-through-hole perfboard, 2.54 mm pitch, big enough to cover both header rows (measure the Discovery first)
+- [ ] 1xN female sockets (6 to 8 pin) for the IMU and any other breakout
+- [ ] 24 to 26 AWG hookup wire, several colours
+- [ ] 10 uF and 0.1 uF capacitors for the 3V3 rail near the sockets
+- [ ] Heat-shrink assortment
+- [ ] Kapton tape
+- [ ] Zip ties
+- [ ] M3 standoffs and screws, brass or nylon (for mounting the Discovery)
+- [ ] Optional: JST-XH 2.54 mm pigtails, for an IMU that mounts apart from the board
+
+## Power
+
+- [ ] USB power bank with an always-on or low-current mode (many shut off at light loads)
+- [ ] Short USB-A to mini-B cable (the Discovery's ST-LINK port)
+- [ ] Later, for a battery-powered build: 1S LiPo (500 to 1000 mAh, with a protection circuit) and a USB LiPo charger board; check the connector polarity before plugging in
+- [ ] Later: LiPo-safe bag or charging box
+
+## Mount
+
+- [ ] Wrist strap or velcro mount
+- [ ] Small ABS project box
+
+A rigid, repeatable mount means the model learns gestures, not wire flex.
+
+## Build notes
+
+- **Plug-on perfboard:** a perfboard with two female 2x25 headers underneath, matching the Discovery's P1 and P2 headers, so the IMU socket and wiring are soldered into one rigid piece that plugs on. Plug the headers onto the Discovery first, lay the perfboard over their solder tails and solder from the top; that keeps the spacing exact.
+- Beep-test every joint and rail with the multimeter before powering.
+- **Decision (2026-12-03):** the IMU is soldered to a plug-on perfboard instead of using loose Dupont wires. A contact working loose while the arm moves would look like gesture data in the training set.
