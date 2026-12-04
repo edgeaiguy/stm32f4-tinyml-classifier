@@ -18,7 +18,7 @@ Deferred items are not being bought yet. Status: `[ ]` still to buy, `[~]` order
 - [~] Soldering station: Hakko FX888DX-010. Ordered 2026-12-03, arriving 2026-12-07
 - [~] Multimeter: Klein Tools MM325. Ordered 2026-12-03, arriving 2026-12-07
 - [ ] Rosin-core solder, 0.6 to 0.8 mm
-- [ ] No-clean flux pen
+- [~] No-clean flux: the paste in the wick kit below. Ordered 2026-12-04, arriving 2026-12-06
 - [~] Brass-wool tip cleaner and holder: comes with the Hakko
 - [ ] Flush cutters
 - [ ] Wire strippers, 22 to 26 AWG
@@ -26,20 +26,20 @@ Deferred items are not being bought yet. Status: `[ ]` still to buy, `[~]` order
 - [ ] Helping hands or PCB vise
 - [ ] Safety glasses
 - [ ] Fume extractor or small fan
-- [ ] Solder wick
+- [~] Solder wick: TOWOT 10 ft braid and flux paste kit. Ordered 2026-12-04, arriving 2026-12-06
 - [ ] Solder sucker
 - [ ] A few scrap perfboards to practice on
 
 ## Sensor and wiring
 
-- [ ] IMU breakout with accelerometer and gyroscope: LSM6DSOX (MPU6050 is the cheaper, older alternative)
-- [ ] Two 2x25 female headers, 2.54 mm pitch (for the plug-on perfboard)
+- [~] IMU breakout with accelerometer and gyroscope: NOYITO LSM6DS3, chosen over the LSM6DSOX on price and shipping. Ordered 2026-12-04, arriving 2026-12-06 or 2026-12-07. Power it from 3V3 and read WHO_AM_I at bring-up to confirm which chip variant it is
+- [~] Two 2x25 female headers, 2.54 mm pitch (for the plug-on perfboard): Connectors Pro 25-pack. Ordered 2026-12-04, arriving 2026-12-06
 - [ ] Double-sided plated-through-hole perfboard, 2.54 mm pitch, big enough to cover both header rows (measure the Discovery first)
-- [ ] 1xN female sockets (6 to 8 pin) for the IMU and any other breakout
-- [ ] 24 to 26 AWG hookup wire, several colours
+- [~] 1xN female sockets (6 to 8 pin) for the IMU and any other breakout: Ferwooh 20-pack of 40-pin strips, cut to length. Ordered 2026-12-04, arriving 2026-12-06
+- [~] 24 AWG stranded silicone hookup wire, 6 colours: TUOFENG. Ordered 2026-12-04, arriving 2026-12-06
 - [ ] 10 uF and 0.1 uF capacitors for the 3V3 rail near the sockets
 - [ ] Heat-shrink assortment
-- [ ] Kapton tape
+- [~] Kapton-type polyimide tape: ELEGOO multi-size pack. Ordered 2026-12-04, arriving 2026-12-06
 - [ ] Zip ties
 - [ ] M3 standoffs and screws, brass or nylon (for mounting the Discovery)
 - [ ] Deferred: JST-XH 2.54 mm pigtails, for an IMU that mounts apart from the board
