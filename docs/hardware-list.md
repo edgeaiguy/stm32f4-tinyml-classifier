@@ -2,7 +2,7 @@
 
 Checklist for the first build in this repo: a hand gesture sensor, an IMU on the hand or wrist feeding a small model on the STM32F407 Discovery. Tick items off as they arrive and as the build comes together.
 
-Status: `[ ]` still to buy, `[~]` ordered, `[x]` have it. Part names and specs are from memory: check specs and availability before buying.
+Deferred items are not being bought yet. Status: `[ ]` still to buy, `[~]` ordered, `[x]` have it. Part names and specs are from memory: check specs and availability before buying.
 
 ## Already have
 
@@ -19,7 +19,7 @@ Status: `[ ]` still to buy, `[~]` ordered, `[x]` have it. Part names and specs a
 - [~] Multimeter: Klein Tools MM325. Ordered 2026-12-03, arriving 2026-12-07
 - [ ] Rosin-core solder, 0.6 to 0.8 mm
 - [ ] No-clean flux pen
-- [ ] Brass-wool tip cleaner
+- [~] Brass-wool tip cleaner and holder: comes with the Hakko
 - [ ] Flush cutters
 - [ ] Wire strippers, 22 to 26 AWG
 - [ ] Fine-tip tweezers
@@ -42,19 +42,19 @@ Status: `[ ]` still to buy, `[~]` ordered, `[x]` have it. Part names and specs a
 - [ ] Kapton tape
 - [ ] Zip ties
 - [ ] M3 standoffs and screws, brass or nylon (for mounting the Discovery)
-- [ ] Optional: JST-XH 2.54 mm pigtails, for an IMU that mounts apart from the board
+- [ ] Deferred: JST-XH 2.54 mm pigtails, for an IMU that mounts apart from the board
 
 ## Power
 
 - [ ] USB power bank with an always-on or low-current mode (many shut off at light loads)
 - [ ] Short USB-A to mini-B cable (the Discovery's ST-LINK port)
-- [ ] Later, for a battery-powered build: 1S LiPo (500 to 1000 mAh, with a protection circuit) and a USB LiPo charger board; check the connector polarity before plugging in
-- [ ] Later: LiPo-safe bag or charging box
+- [ ] Deferred (2026-12-04), for a battery-powered build: 1S LiPo (500 to 1000 mAh, with a protection circuit) and a USB LiPo charger board; check the connector polarity before plugging in
+- [ ] Deferred (2026-12-04): LiPo-safe bag or charging box
 
 ## Mount
 
 - [ ] Wrist strap or velcro mount
-- [ ] Small ABS project box
+- [ ] ABS project box, sized to fit the Discovery with the plug-on perfboard (about 97 x 66 mm board; measure yours, and leave room for the USB cable). A 100 x 68 mm box is too small; look at about 158 x 90 x 60 mm.
 
 A rigid, repeatable mount means the model learns gestures, not wire flex.
 
