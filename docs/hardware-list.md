@@ -28,13 +28,13 @@ Deferred items are not being bought yet. Status: `[ ]` still to buy, `[~]` order
 - [ ] Fume extractor or small fan
 - [~] Solder wick: TOWOT 10 ft braid and flux paste kit. Ordered 2026-12-04, arriving 2026-12-06
 - [ ] Solder sucker
-- [ ] A few scrap perfboards to practice on
+- [~] A few scrap perfboards to practice on: the other sizes in the ELEGOO kit
 
 ## Sensor and wiring
 
 - [~] IMU breakout with accelerometer and gyroscope: NOYITO LSM6DS3, chosen over the LSM6DSOX on price and shipping. Ordered 2026-12-04, arriving 2026-12-06 or 2026-12-07. Power it from 3V3 and read WHO_AM_I at bring-up to confirm which chip variant it is
 - [~] Two 2x25 female headers, 2.54 mm pitch (for the plug-on perfboard): Connectors Pro 25-pack. Ordered 2026-12-04, arriving 2026-12-06
-- [ ] Double-sided plated-through-hole perfboard, 2.54 mm pitch, big enough to cover both header rows (measure the Discovery first)
+- [~] Double-sided plated-through-hole perfboard, 2.54 mm pitch: ELEGOO 32-piece kit in five sizes, including the 7 x 9 cm board for the plug-on perfboard. Ordered 2026-12-06, delivery date not yet known
 - [~] 1xN female sockets (6 to 8 pin) for the IMU and any other breakout: Ferwooh 20-pack of 40-pin strips, cut to length. Ordered 2026-12-04, arriving 2026-12-06
 - [~] 24 AWG stranded silicone hookup wire, 6 colours: TUOFENG. Ordered 2026-12-04, arriving 2026-12-06
 - [ ] 10 uF and 0.1 uF capacitors for the 3V3 rail near the sockets
@@ -54,7 +54,7 @@ Deferred items are not being bought yet. Status: `[ ]` still to buy, `[~]` order
 ## Mount
 
 - [ ] Wrist strap or velcro mount
-- [ ] ABS project box, sized to fit the Discovery with the plug-on perfboard (about 97 x 66 mm board; measure yours, and leave room for the USB cable). A 100 x 68 mm box is too small; look at about 158 x 90 x 60 mm.
+- [~] ABS project box: Zulkit IP65, 6.22 x 3.54 x 2.36 in (about 158 x 90 x 60 mm). Ordered 2026-12-06, arriving 2026-12-08. The Discovery measures 97 x 67 mm, so a 100 x 68 mm box is too small; test-fit the board before drilling the cable hole or notch.
 
 A rigid, repeatable mount means the model learns gestures, not wire flex.
 
