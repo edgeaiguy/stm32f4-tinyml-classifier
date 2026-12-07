@@ -2,7 +2,7 @@
 
 Checklist for the first build in this repo: a hand gesture sensor, an IMU on the hand or wrist feeding a small model on the STM32F407 Discovery. Tick items off as they arrive and as the build comes together.
 
-Deferred items are not being bought yet. Status: `[ ]` still to buy, `[~]` ordered, `[x]` have it. Part names and specs are from memory: check specs and availability before buying.
+The local shopping trip is in `hardware-store-run.md`; the steps for building and testing the prototype are in `bringup-runbook.md`. Deferred items are not being bought yet. Status: `[ ]` still to buy, `[~]` ordered, `[x]` have it. Part names and specs are from memory: check specs and availability before buying.
 
 ## Already have
 
@@ -28,6 +28,7 @@ Deferred items are not being bought yet. Status: `[ ]` still to buy, `[~]` order
 - [ ] Fume extractor or small fan
 - [~] Solder wick: TOWOT 10 ft braid and flux paste kit. Ordered 2026-12-04, arriving 2026-12-06
 - [ ] Solder sucker
+- [ ] Isopropyl alcohol (90% or higher) and an old toothbrush, for cleaning flux off the joints
 - [~] A few scrap perfboards to practice on: the other sizes in the ELEGOO kit
 
 ## Sensor and wiring
@@ -37,7 +38,7 @@ Deferred items are not being bought yet. Status: `[ ]` still to buy, `[~]` order
 - [~] Double-sided plated-through-hole perfboard, 2.54 mm pitch: ELEGOO 32-piece kit in five sizes, including the 7 x 9 cm board for the plug-on perfboard. Ordered 2026-12-06, delivery date not yet known
 - [~] 1xN female sockets (6 to 8 pin) for the IMU and any other breakout: Ferwooh 20-pack of 40-pin strips, cut to length. Ordered 2026-12-04, arriving 2026-12-06
 - [~] 24 AWG stranded silicone hookup wire, 6 colours: TUOFENG. Ordered 2026-12-04, arriving 2026-12-06
-- [ ] 10 uF and 0.1 uF capacitors for the 3V3 rail near the sockets
+- [ ] 10 uF and 0.1 uF capacitors for the 3V3 rail near the sockets (check what you have at home first)
 - [ ] Heat-shrink assortment
 - [~] Kapton-type polyimide tape: ELEGOO multi-size pack. Ordered 2026-12-04, arriving 2026-12-06
 - [ ] Zip ties
