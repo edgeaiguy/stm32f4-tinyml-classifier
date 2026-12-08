@@ -1,6 +1,6 @@
 
 # Project name
-TARGET = stm32f4-rtos-datalogger
+TARGET = stm32f4-tinyml-classifier
 
 # Toolchain
 CC = arm-none-eabi-gcc
