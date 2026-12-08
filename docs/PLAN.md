@@ -1,3 +1,6 @@
+> Open item for the Project 5 plan: final feature set (mean, RMS, min/max, zero-crossings per axis, maybe std or peak-to-peak) to settle once data lands.
+> Decision for the Project 5 plan: train both an MLP on features and a 1D CNN on the raw window, and compare them on accuracy, flash, RAM and inference time. Currently leaning 1D CNN for its handling of temporal order and shift invariance. Still open: whether to showcase the full pipeline on one model, or compare MLP, CNN and a decision tree and ship whichever is most efficient and memory-effective.
+
 # Project 4 plan: FreeRTOS port of the datalogger
 
 Port of [stm32f4-datalogger](https://github.com/edgeaiguy/stm32f4-datalogger)

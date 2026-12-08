@@ -12,21 +12,21 @@ Harbor Freight is not close: the nearest stores I found are in Bloomington, Minn
 ## Soldering and bench
 
 - [ ] Rosin-core solder, 0.6 to 0.8 mm. Sn60/Pb40 is the easiest to start with; lead-free also works at a hotter tip. Never plumbing or acid-core solder
-- [ ] Flush cutters
-- [ ] Wire strippers that cover 24 AWG (check the gauge markings)
-- [ ] Fine-tip tweezers
-- [ ] Helping hands or a small PCB vise
+- [x] Flush cutters
+- [x] Wire strippers that cover 24 AWG (check the gauge markings)
+- [x] Fine-tip tweezers
+- [x] Helping hands or a small PCB vise
 - [ ] Safety glasses
 - [ ] Small fan, to blow solder fumes away from your face
-- [ ] Solder sucker
-- [ ] Isopropyl alcohol, 90% or higher, and an old toothbrush or small brush, for cleaning flux off the joints
+- [x] Solder sucker
+- [x] Isopropyl alcohol, 90% or higher, and an old toothbrush or small brush, for cleaning flux off the joints
 
 Already ordered: soldering station, multimeter, solder wick and flux paste.
 
 ## Wiring and mounting
 
-- [ ] Heat-shrink assortment, small sizes (about 1.5 to 3 mm)
-- [ ] Small zip ties
+- [x] Heat-shrink assortment, small sizes (about 1.5 to 3 mm)
+- [x] Small zip ties
 - [ ] M3 standoffs (6 and 10 mm), M3 screws (8 to 10 mm) and nuts, brass or nylon. Check the Discovery's mounting-hole size; M3 is what I expect
 - [ ] Hook-and-loop wrap strap for the wrist (hardware or fabric store)
 
