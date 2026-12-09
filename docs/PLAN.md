@@ -26,7 +26,7 @@ Plan written 2026-12-08. Status last updated 2026-12-08.
 - [x] `make clean && make` without warnings: 69380 text, 1392 data, 16928 bss (the `v4.0` baseline)
 - [x] Open questions decided (see Decisions)
 - [ ] `make flash` and the console on `/dev/ttyUSB0` confirmed with the board connected
-- [ ] Python environment: `python3-pip`, `python3-venv`, then a TensorFlow wheel that works on Python 3.14
+- [ ] Colab notebook for training and conversion (TensorFlow does not run on the laptop: no AVX), and a `.venv` with numpy and matplotlib for the host tools
 
 ### `m1-data` checklist
 
@@ -133,7 +133,7 @@ Inherited from Project 4: `Src/app` (tasks), `Src/drivers`, `Inc`, `Lib` (FreeRT
 
 ## Open items
 
-- Python 3.14 against TensorFlow wheels: check once `python3-venv` and `python3-pip` are installed; fall back to another Python version for the virtual environment if needed
+- TensorFlow needs AVX and the laptop CPU (Pentium 6405U) has none: training and conversion run on Colab, so data and model files move in and out of it. Check the converter version on Colab against the one used for the C array
 - Final feature set for the baseline, once data lands
 - Figure scripts in the Project 4 style (`fig_*.py` on `tools/figstyle.py`): copy from `stm32f4-rtos-datalogger` at `v4.0` as a starting point
 - Whether to ship one model through the whole pipeline or ship the most efficient of the three, decided after `m2-train`
@@ -144,4 +144,5 @@ Inherited from Project 4: `Src/app` (tasks), `Src/drivers`, `Inc`, `Lib` (FreeRT
 - Commits are plain messages with the `arm-none-eabi-size` numbers when sizes change
 - `make clean && make` stays warning-free; `Lib/` is never edited
 - Long rationale, captures, notes and prompts live in `~/src/edgeaiguy/docs/stm32f4-tinyml-classifier/`
+- `docs/decisions.md` is the dated trail of small decisions: append an entry when one is made
 - Every change is explained, built, flashed and verified on the board before the next

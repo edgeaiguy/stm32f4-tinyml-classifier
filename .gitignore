@@ -61,3 +61,4 @@ dkms.conf
 
 # Python
 __pycache__/
+.venv/
