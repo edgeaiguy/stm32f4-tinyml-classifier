@@ -8,6 +8,7 @@ typedef struct {
     int      env_valid;    /* 0 -> temp/press columns are written empty */
     int32_t  temp_c100;    /* hundredths of a degree C */
     uint32_t press_q24_8;  /* Pa in Q24.8 */
+    uint8_t  label;        /* class index, 0 writes an empty column */
     int16_t  x, y, z;      /* raw ADXL345 counts, 256 LSB/g */
 } datalog_row_t;
 

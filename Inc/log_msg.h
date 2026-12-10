@@ -14,6 +14,7 @@ typedef enum {
  * the raw DWT cycle count; the consumer converts it. */
 typedef struct {
     uint8_t  type;
+    uint8_t  label;        /* class index at the moment of the sample, see label.h */
     uint32_t seq;
     uint32_t t_cyc;
     union {

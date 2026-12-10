@@ -13,10 +13,10 @@ import statistics
 import sys
 from datetime import datetime
 
-HEADER = "timestamp,t_ms,temp_c,press_hpa,accel_x_mg,accel_y_mg,accel_z_mg"
+HEADER = "timestamp,t_ms,temp_c,press_hpa,accel_x_mg,accel_y_mg,accel_z_mg,label"
 ROW = re.compile(
     r"^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}),(\d+),"
-    r"(-?\d+\.\d\d)?,(\d+\.\d\d)?,(-?\d+),(-?\d+),(-?\d+)$"
+    r"(-?\d+\.\d\d)?,(\d+\.\d\d)?,(-?\d+),(-?\d+),(-?\d+),([a-z]*)$"
 )
 NEIGHBOURS = 10       # steps either side used for the local median
 CLOCK_STEP_MS = 500   # wall-clock and t_ms steps differing by more than this

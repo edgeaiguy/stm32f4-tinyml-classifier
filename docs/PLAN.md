@@ -25,7 +25,7 @@ Plan written 2026-12-08. Status last updated 2026-12-08.
 - [x] Trim: Project 4 figures, figure scripts and pycache removed; build target renamed to `stm32f4-tinyml-classifier`
 - [x] `make clean && make` without warnings: 69380 text, 1392 data, 16928 bss (the `v4.0` baseline)
 - [x] Open questions decided (see Decisions)
-- [ ] `make flash` and the console on `/dev/ttyUSB0` confirmed with the board connected
+- [x] `make flash` and the console on `/dev/ttyUSB0` confirmed (2026-12-09): BMP280 0x58, ADXL345 0xE5, SDHC card, 0 errors, 0 gaps, 0 drops
 - [ ] Colab notebook for training and conversion (TensorFlow does not run on the laptop: no AVX), and a `.venv` with numpy and matplotlib for the host tools
 
 ### `m1-data` checklist
@@ -33,8 +33,8 @@ Plan written 2026-12-08. Status last updated 2026-12-08.
 - [ ] Prototype bring-up passed (R1 to R7 in `bringup-runbook.md`)
 - [ ] LSM6DS3 driver on I2C1 (accel and gyro, 104 Hz), replacing the ADXL345 path in `accel_task`
 - [ ] CSV schema extended with gyro columns and a `label` column
-- [ ] Label control: user button cycles the class, LEDs show it; CLI `label <class>` as the second path
-- [ ] `tools/` script that cuts a session into labelled windows, dropping 1 s around each label change
+- [ ] Label control: user button cycles the class, LEDs show it; CLI `label <class>` as the second path (CLI verified on the board, button and LEDs pending)
+- [x] `tools/window.py` cuts a session into labelled windows, dropping 1 s around each label change (tested on a synthetic session; real session pending)
 - [ ] Recording protocol written down (classes, conditions, minutes per session)
 - [ ] Sessions recorded: 5 per class, about 2 minutes each, split by session into 3 train, 1 validation, 1 test
 - [ ] `check_log.py` run over every session

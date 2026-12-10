@@ -25,3 +25,10 @@ Small decisions in the order they were made, with the reason and what was reject
 - **Toolchain:** TensorFlow Lite Micro vendored under `Lib/` first, X-CUBE-AI in `m6-toolchain`. PPK2 deferred to Project 7.
 - **Training off-laptop:** TensorFlow crashes on import (illegal instruction) because the laptop's Pentium 6405U has no AVX. The CPU is soldered, so it cannot be swapped. Colab for `m2-train` and `m3-quantize`. Rejected: building TensorFlow from source without AVX (hours of compile time), buying another machine.
 - **Decision log location:** this file lives in the repo under `docs/`, and new project repos include one from the first commit. Hardware wishlist gets an AVX2 PC / mini PC as a future local-training option.
+
+## 2026-12-09
+
+- **Label design:** a shared class index (`Inc/label.h`) is stamped into each accel sample by `accel_task` and written by the logger as a `label` column holding the class name (empty for none). Stamping at sample time keeps the label right even if the queue delays a row. Rejected: labelling in the logger at write time.
+- **Button and LEDs:** PA0 cycles none, still, held, shake, tap, other. Red (PD14) is steady while a class is active, blue (PD15) pulses once per class index then pauses (1 = still ... 5 = other), so the class reads without a console. The green and orange heartbeat LEDs are untouched.
+- **Windowing:** `tools/window.py` cuts one session into 64-sample windows with hop 32, dropping 1 s around every label change and timing gap, and writes one `.npz` per session so whole sessions are assigned to train, validation or test.
+- **Regression caught:** `stats` printed no task rows once the label task made 9 tasks, because `runstats.c` capped the snapshot at 8. Raised to 10.

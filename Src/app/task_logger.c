@@ -6,6 +6,7 @@
 #include "datalog.h"
 #include "dwt.h"
 #include "task_logger.h"
+#include "label.h"
 
 #define LOGGER_STACK_WORDS 288
 #define LOGGER_Q_DEPTH     160
@@ -92,7 +93,7 @@ static void logger_task(void *arg) {
                     .t_ms = cycles_to_ms(m.t_cyc),
                     .env_valid = env_pending,
                     .temp_c100 = temp_c100, .press_q24_8 = press_q24_8,
-                    .x = m.u.accel.x, .y = m.u.accel.y, .z = m.u.accel.z,
+                    .label = m.label, .x = m.u.accel.x, .y = m.u.accel.y, .z = m.u.accel.z,
                 };
                 env_pending = 0;
                 int rc = datalog_write_row(&row);

@@ -7,6 +7,7 @@
 #include "dwt.h"
 #include "probe.h"
 #include "task_logger.h"
+#include "label.h"
 #include "task_infer.h"
 #include "task_accel.h"
 
@@ -85,7 +86,7 @@ static void accel_task(void *arg) {
         PROBE_SAMPLE_CLR();
         if (n == 0 || ++count % rates[rate_idx].decimate != 0) continue;
 
-        log_msg_t m = { .type = LOG_MSG_ACCEL, .seq = seq++, .t_cyc = t_cyc,
+        log_msg_t m = { .type = LOG_MSG_ACCEL, .label = label_get(), .seq = seq++, .t_cyc = t_cyc,
                         .u.accel = { x, y, z } };
         logger_post(&m);
         infer_post(&m);

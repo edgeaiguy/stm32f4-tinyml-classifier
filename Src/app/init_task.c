@@ -14,6 +14,7 @@
 #include "task_logger.h"
 #include "task_infer.h"
 #include "task_led.h"
+#include "label.h"
 #include "init_task.h"
 
 #define INIT_STACK_WORDS 512
@@ -137,6 +138,7 @@ static void init_task(void *arg) {
     task_env_start(&calib);
     task_accel_start();
     task_led_start();
+    task_label_start();
     console_printf("bring-up done\r\n");
 
     vTaskDelete(NULL);

@@ -21,6 +21,7 @@
 /* GPIOA */
 #define GPIOA_BASE 0x40020000UL // GPIOA base address. PA2 and PA3 (for UART comms) live here, also PA0 blue button
 #define GPIOA_MODER (*(volatile unsigned int *)(GPIOA_BASE + 0x00)) //GPIOA_MODER is the first register in GPIOA
+#define GPIOA_IDR (*(volatile unsigned int *)(GPIOA_BASE + 0x10)) // input data register (PA0 user button)
 #define GPIOA_OSPEEDR (*(volatile unsigned int *)(GPIOA_BASE + 0x08)) // GPIOA_OSPEEDR is at offset 0x08
 #define GPIOA_PUPDR (*(volatile unsigned int *)(GPIOA_BASE + 0x0C)) // pull-up pull-down register (for button)
 #define GPIOA_AFRL (*(volatile unsigned int *)(GPIOA_BASE + 0x20)) // also define the alternate function low register offset

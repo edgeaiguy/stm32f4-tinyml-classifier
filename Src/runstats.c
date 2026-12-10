@@ -5,7 +5,7 @@
 #include "console.h"
 #include "runstats.h"
 
-#define MAX_TASKS 8
+#define MAX_TASKS 10
 #define TIM_CR1_CEN (1U << 0)
 #define TIM_EGR_UG  (1U << 0)
 

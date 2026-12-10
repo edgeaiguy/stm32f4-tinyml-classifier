@@ -11,7 +11,7 @@ Harbor Freight is not close: the nearest stores I found are in Bloomington, Minn
 
 ## Soldering and bench
 
-- [ ] Rosin-core solder, 0.6 to 0.8 mm. Sn60/Pb40 is the easiest to start with; lead-free also works at a hotter tip. Never plumbing or acid-core solder
+- [x] Rosin-core solder, 0.6 to 0.8 mm. Sn60/Pb40 is the easiest to start with; lead-free also works at a hotter tip. Never plumbing or acid-core solder
 - [x] Flush cutters
 - [x] Wire strippers that cover 24 AWG (check the gauge markings)
 - [x] Fine-tip tweezers

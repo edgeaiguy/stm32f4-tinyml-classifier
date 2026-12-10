@@ -6,13 +6,14 @@
 #include "dwt.h"
 #include "probe.h"
 #include "datalog.h"
+#include "label.h"
 
 /* FatFs buffers writes, so nothing is safely on the card until f_sync(). Syncing on
  * elapsed time bounds what a card-yank loses to this long at any sample rate, and
  * amortises the directory + FAT rewrite across every row in the window. */
 #define DATALOG_SYNC_MS  5000
 
-#define CSV_HEADER "timestamp,t_ms,temp_c,press_hpa,accel_x_mg,accel_y_mg,accel_z_mg\r\n"
+#define CSV_HEADER "timestamp,t_ms,temp_c,press_hpa,accel_x_mg,accel_y_mg,accel_z_mg,label\r\n"
 
 static FATFS    fs;
 static FIL      file;
@@ -55,9 +56,9 @@ static int format_row(char *out, size_t cap, const datalog_row_t *r) {
     rtc_now(&w);
 
     return fmt_snprintf(out, cap,
-                    "%04u-%02u-%02uT%02u:%02u:%02u.%03u,%lu,%s,%s,%d,%d,%d\r\n",
+                    "%04u-%02u-%02uT%02u:%02u:%02u.%03u,%lu,%s,%s,%d,%d,%d,%s\r\n",
                     w.year, w.month, w.day, w.hour, w.min, w.sec, w.ms,
-                    (unsigned long)r->t_ms, tbuf, pbuf, xm, ym, zm);
+                    (unsigned long)r->t_ms, tbuf, pbuf, xm, ym, zm, r->label ? label_name(r->label) : "");
 }
 
 /* The probe pin and the cycle counter both bracket the same FatFs call, so the LA

@@ -8,6 +8,7 @@
 #include "task_accel.h"
 #include "task_logger.h"
 #include "task_infer.h"
+#include "label.h"
 #include "uart_cmd.h"
 #include "task_cli.h"
 
@@ -23,6 +24,7 @@ static void print_status(void) {
     rtc_now(&now);
 
     console_printf("state: %s\r\n", st.logging ? "running" : "stopped");
+    console_printf("label: %s\r\n", label_name(label_get()));
     console_printf("rate: %lu Hz\r\n", (unsigned long)task_accel_rate());
     console_printf("file: %s\r\n", datalog_filename());
     console_printf("rows: %lu  write errors: %lu\r\n", (unsigned long)st.rows, (unsigned long)st.write_errors);
@@ -97,6 +99,10 @@ static void cli_task(void *arg) {
         case UART_CMD_INFER:
             infer_set_enabled(cmd.arg);
             console_printf("infer %s\r\n", cmd.arg ? "on" : "off");
+            break;
+        case UART_CMD_LABEL:
+            label_set((uint8_t)cmd.arg);
+            console_printf("label: %s\r\n", label_name(label_get()));
             break;
         case UART_CMD_TIME:
             set_time(cmd.arg, cmd.arg2);

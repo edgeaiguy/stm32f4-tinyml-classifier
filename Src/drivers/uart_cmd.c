@@ -10,6 +10,7 @@
 #include "stm32f407xx.h"
 #include "console.h"
 #include "uart_cmd.h"
+#include "label.h"
 
 #define RXBUF_SIZE  64u
 #define LINE_MAX    40u   /* generous for "rate 4294967295" plus margin */
@@ -100,6 +101,7 @@ static void print_help(void) {
                         "  status      - print current state\r\n"
                         "  stats       - per-task CPU share and stack headroom\r\n"
                         "  infer on|off - start or stop the RMS consumer\r\n"
+                        "  label <class> - tag logged rows: none|still|held|shake|tap|other\r\n"
                         "  time <YYYY-MM-DD HH:MM:SS> - set the clock\r\n");
 }
 
@@ -142,6 +144,18 @@ static int handle_line(const char *ln, uart_cmd_t *out) {
         else if (p[0] == 'o' && p[1] == 'f' && p[2] == 'f' && p[3] == '\0') out->arg = 0;
         else { console_puts("usage: infer on|off\r\n"); return 0; }
         out->id = UART_CMD_INFER;
+        return 1;
+    }
+    if (word_is(kw, kw_len, "label")) {
+        uint32_t len = 0;
+        while (p[len]) len++;
+        int idx = label_find(p, len);
+        if (idx < 0) {
+            console_puts("usage: label none|still|held|shake|tap|other\r\n");
+            return 0;
+        }
+        out->id  = UART_CMD_LABEL;
+        out->arg = idx;
         return 1;
     }
     if (word_is(kw, kw_len, "start"))  { out->id = UART_CMD_START;  return 1; }
