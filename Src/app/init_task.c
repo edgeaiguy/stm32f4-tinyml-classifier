@@ -6,6 +6,7 @@
 #include "rtc.h"
 #include "bmp280.h"
 #include "adxl345.h"
+#include "lsm6ds3.h"
 #include "sdcard.h"
 #include "datalog.h"
 #include "task_accel.h"
@@ -23,6 +24,34 @@ static StackType_t  init_stack[INIT_STACK_WORDS];
 static StaticTask_t init_tcb;
 
 static bmp280_calib_t calib;
+
+/* Prints 5 s of readings so a still board (about 1 g on one axis, gyro near zero) and a moved one can be eyeballed. */
+static void imu_bringup(void) {
+    uint8_t id = 0;
+    if (lsm6ds3_read_id(&id) != 0) {
+        console_printf("IMU: no ACK at 0x%02X - check power, SDA/SCL, SA0, CS\r\n", LSM6DS3_ADDR);
+        i2c_clear_fault();
+        return;
+    }
+    console_printf("IMU at 0x%02X: WHO_AM_I 0x%02X (expect 0x%02X)\r\n", LSM6DS3_ADDR, id, LSM6DS3_WHO_AM_I_VAL);
+    if (lsm6ds3_init() != 0) {
+        console_printf("IMU: init failed\r\n");
+        i2c_clear_fault();
+        return;
+    }
+    for (int i = 0; i < 20; i++) {
+        vTaskDelay(pdMS_TO_TICKS(250));
+        lsm6ds3_sample_t s;
+        if (lsm6ds3_data_ready() != 1 || lsm6ds3_read(&s) != 0) {
+            console_printf("IMU: no sample\r\n");
+            continue;
+        }
+        console_printf("imu: a %ld %ld %ld mg  g %ld %ld %ld mdps\r\n",
+                       (long)LSM6DS3_ACCEL_MG(s.ax), (long)LSM6DS3_ACCEL_MG(s.ay), (long)LSM6DS3_ACCEL_MG(s.az),
+                       (long)LSM6DS3_GYRO_MDPS(s.gx), (long)LSM6DS3_GYRO_MDPS(s.gy), (long)LSM6DS3_GYRO_MDPS(s.gz));
+    }
+    i2c_clear_fault();
+}
 
 /* Halts on failure: there is nothing worth logging from a sensor that never answered. */
 static void bmp280_bringup(void) {
@@ -128,6 +157,7 @@ static void init_task(void *arg) {
                    now.year, now.month, now.day, now.hour, now.min, now.sec);
 
     bmp280_bringup();
+    imu_bringup();
     adxl345_bringup();
     sdcard_bringup();
     datalog_bringup();
