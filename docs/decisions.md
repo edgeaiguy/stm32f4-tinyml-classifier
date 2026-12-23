@@ -32,3 +32,7 @@ Small decisions in the order they were made, with the reason and what was reject
 - **Button and LEDs:** PA0 cycles none, still, held, shake, tap, other. Red (PD14) is steady while a class is active, blue (PD15) pulses once per class index then pauses (1 = still ... 5 = other), so the class reads without a console. The green and orange heartbeat LEDs are untouched.
 - **Windowing:** `tools/window.py` cuts one session into 64-sample windows with hop 32, dropping 1 s around every label change and timing gap, and writes one `.npz` per session so whole sessions are assigned to train, validation or test.
 - **Regression caught:** `stats` printed no task rows once the label task made 9 tasks, because `runstats.c` capped the snapshot at 8. Raised to 10.
+
+## 2026-12-22
+
+- **Bring-up order:** skip the throwaway-board tests T2 to T6 and build the real plug-on perfboard now. T1 (joints) passed and the LSM6DS3 has its header pins soldered. Risk accepted: a bad IMU or wiring mistake is found after the real board is built. Mitigation: confirm the IMU answers WHO_AM_I on the breadboard before soldering the real board.

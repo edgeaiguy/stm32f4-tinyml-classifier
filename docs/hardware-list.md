@@ -17,18 +17,18 @@ The local shopping trip is in `hardware-store-run.md`; the steps for building an
 
 - [x] Soldering station: Hakko FX888DX-010. Ordered 2026-12-03, arriving 2026-12-07
 - [x] Multimeter: Klein Tools MM325. Ordered 2026-12-03, arriving 2026-12-07
-- [ ] Rosin-core solder, 0.6 to 0.8 mm
+- [x] Rosin-core solder, 0.6 to 0.8 mm
 - [x] No-clean flux: the paste in the wick kit below. Ordered 2026-12-04, arriving 2026-12-06
 - [x] Brass-wool tip cleaner and holder: comes with the Hakko
-- [ ] Flush cutters
-- [ ] Wire strippers, 22 to 26 AWG
-- [ ] Fine-tip tweezers
-- [ ] Helping hands or PCB vise
+- [x] Flush cutters
+- [x] Wire strippers, 22 to 26 AWG
+- [x] Fine-tip tweezers
+- [x] Helping hands or PCB vise
 - [ ] Safety glasses
 - [ ] Fume extractor or small fan
 - [x] Solder wick: TOWOT 10 ft braid and flux paste kit. Ordered 2026-12-04, arriving 2026-12-06
-- [ ] Solder sucker
-- [ ] Isopropyl alcohol (90% or higher) and an old toothbrush, for cleaning flux off the joints
+- [x] Solder sucker
+- [x] Isopropyl alcohol (90% or higher) and an old toothbrush, for cleaning flux off the joints
 - [x] A few scrap perfboards to practice on: the other sizes in the ELEGOO kit
 
 ## Sensor and wiring
@@ -38,10 +38,10 @@ The local shopping trip is in `hardware-store-run.md`; the steps for building an
 - [x] Double-sided plated-through-hole perfboard, 2.54 mm pitch: ELEGOO 32-piece kit in five sizes, including the 7 x 9 cm board for the plug-on perfboard. Ordered 2026-12-06, delivery date not yet known
 - [x] 1xN female sockets (6 to 8 pin) for the IMU and any other breakout: Ferwooh 20-pack of 40-pin strips, cut to length. Ordered 2026-12-04, arriving 2026-12-06
 - [x] 24 AWG stranded silicone hookup wire, 6 colours: TUOFENG. Ordered 2026-12-04, arriving 2026-12-06
-- [ ] 10 uF and 0.1 uF capacitors for the 3V3 rail near the sockets (check what you have at home first)
-- [ ] Heat-shrink assortment
+- [x] 10 uF and 0.1 uF capacitors for the 3V3 rail near the sockets: 10 uF electrolytic confirmed, ceramic disc marked 104 (0.1 uF)
+- [x] Heat-shrink assortment
 - [x] Kapton-type polyimide tape: ELEGOO multi-size pack. Ordered 2026-12-04, arriving 2026-12-06
-- [ ] Zip ties
+- [x] Zip ties
 - [ ] M3 standoffs and screws, brass or nylon (for mounting the Discovery)
 - [ ] Deferred: JST-XH 2.54 mm pigtails, for an IMU that mounts apart from the board
 
