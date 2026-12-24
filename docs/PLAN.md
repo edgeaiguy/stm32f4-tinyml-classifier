@@ -31,8 +31,8 @@ Plan written 2026-12-08. Status last updated 2026-12-08.
 ### `m1-data` checklist
 
 - [ ] Prototype bring-up passed (R1 to R7 in `bringup-runbook.md`)
-- [ ] LSM6DS3 driver on I2C1 (accel and gyro, 104 Hz), replacing the ADXL345 path in `accel_task`
-- [ ] CSV schema extended with gyro columns and a `label` column
+- [x] LSM6DS3 driver on I2C1 (accel and gyro, 104 Hz), replacing the ADXL345 path in `accel_task`
+- [x] CSV schema extended with gyro columns and a `label` column
 - [ ] Label control: user button cycles the class, LEDs show it; CLI `label <class>` as the second path (CLI verified on the board, button and LEDs pending)
 - [x] `tools/window.py` cuts a session into labelled windows, dropping 1 s around each label change (tested on a synthetic session; real session pending)
 - [ ] Recording protocol written down (classes, conditions, minutes per session)

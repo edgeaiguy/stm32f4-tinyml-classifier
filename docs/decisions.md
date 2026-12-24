@@ -36,3 +36,12 @@ Small decisions in the order they were made, with the reason and what was reject
 ## 2026-12-22
 
 - **Bring-up order:** skip the throwaway-board tests T2 to T6 and build the real plug-on perfboard now. T1 (joints) passed and the LSM6DS3 has its header pins soldered. Risk accepted: a bad IMU or wiring mistake is found after the real board is built. Mitigation: confirm the IMU answers WHO_AM_I on the breadboard before soldering the real board.
+
+## 2026-12-24
+
+- **IMU path:** `accel_task` now reads the LSM6DS3 over I2C1 (INT1 on PD1, data-ready, 104 Hz default; rates 13, 26, 52, 104 Hz). The ADXL345 driver, its bring-up and SPI1 (with the PE2 and PE3 chip selects) are removed; the code stays in git history and in Project 4 at `v4.0`. Reason: the IMU has its own accelerometer, and unused pins should not be driven.
+- **I2C bus lock:** the register functions in `i2c.c` take a mutex. The IMU task (104 Hz) and the barometer task share I2C1 and the driver polls registers, so a preempted transfer would corrupt both.
+- **Full scale:** kept at +/-2 g and +/-250 dps; revisit against real gesture amplitudes.
+- **CSV:** gyro columns `gyro_x_mdps`, `gyro_y_mdps`, `gyro_z_mdps` added before `label`.
+- **Measured on the baseline rig at 104 Hz:** accel task about 16% CPU (polled I2C), 0 gaps and 0 drops, accel stack 76 of 128 words used.
+- **Gyro startup:** the gyro output is garbage for about 5 samples after power-up. `accel_task` discards the first 10 samples after any start or rate change. Tried and dropped: the part's `DRDY_MASK` bit, which left 2 bad rows and delayed the first sample by 41 ms.
