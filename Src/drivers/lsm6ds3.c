@@ -17,11 +17,15 @@ int lsm6ds3_init(void) {
   }
   if (ctrl3 & LSM6DS3_CTRL3_SW_RESET) return -1;
 
-  if (i2c_write_register(LSM6DS3_ADDR, LSM6DS3_REG_CTRL3_C,
-                         LSM6DS3_CTRL3_BDU | LSM6DS3_CTRL3_IF_INC) != 0) return -1;
-  if (i2c_write_register(LSM6DS3_ADDR, LSM6DS3_REG_CTRL1_XL, LSM6DS3_CTRL1_XL_104HZ_2G) != 0) return -1;
-  if (i2c_write_register(LSM6DS3_ADDR, LSM6DS3_REG_CTRL2_G, LSM6DS3_CTRL2_G_104HZ_250DPS) != 0) return -1;
-  return 0;
+  return i2c_write_register(LSM6DS3_ADDR, LSM6DS3_REG_CTRL3_C,
+                            LSM6DS3_CTRL3_BDU | LSM6DS3_CTRL3_IF_INC);
+}
+
+int lsm6ds3_start(uint8_t odr) {
+  if (i2c_write_register(LSM6DS3_ADDR, LSM6DS3_REG_INT1_CTRL,
+                         LSM6DS3_INT1_DRDY_XL | LSM6DS3_INT1_DRDY_G) != 0) return -1;
+  if (i2c_write_register(LSM6DS3_ADDR, LSM6DS3_REG_CTRL1_XL, odr) != 0) return -1;
+  return i2c_write_register(LSM6DS3_ADDR, LSM6DS3_REG_CTRL2_G, odr);
 }
 
 int lsm6ds3_data_ready(void) {

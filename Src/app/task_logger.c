@@ -7,6 +7,7 @@
 #include "dwt.h"
 #include "task_logger.h"
 #include "label.h"
+#include "lsm6ds3.h"
 
 #define LOGGER_STACK_WORDS 288
 #define LOGGER_Q_DEPTH     160
@@ -78,8 +79,10 @@ static void logger_task(void *arg) {
             /* One live sample a second: per-sample output would swamp the UART. */
             if (m.type == LOG_MSG_ACCEL && xTaskGetTickCount() - last_accel_print >= pdMS_TO_TICKS(1000)) {
                 last_accel_print = xTaskGetTickCount();
-                console_printf("accel: x=%d y=%d z=%d mg\r\n", (m.u.accel.x * 1000) / 256,
-                               (m.u.accel.y * 1000) / 256, (m.u.accel.z * 1000) / 256);
+                console_printf("accel: x=%d y=%d z=%d mg  gyro: x=%d y=%d z=%d mdps\r\n",
+                               (int)LSM6DS3_ACCEL_MG(m.u.accel.x), (int)LSM6DS3_ACCEL_MG(m.u.accel.y),
+                               (int)LSM6DS3_ACCEL_MG(m.u.accel.z), (int)LSM6DS3_GYRO_MDPS(m.u.accel.gx),
+                               (int)LSM6DS3_GYRO_MDPS(m.u.accel.gy), (int)LSM6DS3_GYRO_MDPS(m.u.accel.gz));
             }
 
             if (m.type == LOG_MSG_ENV) {
@@ -94,6 +97,7 @@ static void logger_task(void *arg) {
                     .env_valid = env_pending,
                     .temp_c100 = temp_c100, .press_q24_8 = press_q24_8,
                     .label = m.label, .x = m.u.accel.x, .y = m.u.accel.y, .z = m.u.accel.z,
+                    .gx = m.u.accel.gx, .gy = m.u.accel.gy, .gz = m.u.accel.gz,
                 };
                 env_pending = 0;
                 int rc = datalog_write_row(&row);

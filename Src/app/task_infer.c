@@ -2,6 +2,7 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "queue.h"
+#include "lsm6ds3.h"
 #include "task_infer.h"
 
 #define INFER_STACK_WORDS 112
@@ -66,7 +67,7 @@ static void infer_task(void *arg) {
 
         if (++n == WINDOW_SAMPLES) {
             for (int i = 0; i < 3; i++) {
-                stats.rms_mg[i] = (int32_t)((isqrt64(sumsq[i] / WINDOW_SAMPLES) * 1000u) / 256u);
+                stats.rms_mg[i] = (int32_t)(LSM6DS3_ACCEL_MG(isqrt64(sumsq[i] / WINDOW_SAMPLES)));
                 sumsq[i] = 0;
             }
             stats.windows++;

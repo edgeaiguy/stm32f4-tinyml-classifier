@@ -1,6 +1,7 @@
 #include <stdint.h>
 #include "FreeRTOS.h"
 #include "task.h"
+#include "semphr.h"
 #include "stm32f407xx.h"
 #include "dwt.h"
 #include "i2c.h"
@@ -8,6 +9,14 @@
 #define I2C_TIMEOUT 10000 // loop iterations, not microseconds - just a runaway guard
 
 static uint32_t recoveries;
+
+/* The IMU task and the barometer task share this bus, and the transfer code
+ * polls registers, so one task preempting another mid-transfer corrupts both. */
+static SemaphoreHandle_t i2c_mutex;
+static StaticSemaphore_t i2c_mutex_buf;
+
+static void bus_lock(void)   { if (i2c_mutex) xSemaphoreTake(i2c_mutex, portMAX_DELAY); }
+static void bus_unlock(void) { if (i2c_mutex) xSemaphoreGive(i2c_mutex); }
 
 uint32_t i2c_recoveries(void) { return recoveries; }
 
@@ -38,6 +47,7 @@ static void i2c_bus_clear(void) {
 }
 
 void i2c_init(void) {
+  if (!i2c_mutex) i2c_mutex = xSemaphoreCreateMutexStatic(&i2c_mutex_buf);
   // enable GPIOB and I2C1 clocks
   RCC_AHB1ENR |= RCC_AHB1ENR_GPIOBEN; // enable GPIOB clock (PB6 and PB7 for I2C)
   RCC_APB1ENR |= RCC_APB1ENR_I2C1EN; // enable I2C1 clock
@@ -84,13 +94,19 @@ void i2c_init(void) {
   I2C1_CR1 |= I2C_CR1_PE;
 }
 
-void i2c_recover(void) {
+static void recover_raw(void) {
   recoveries++;
   I2C1_CR1 &= ~I2C_CR1_PE;
   i2c_bus_clear();
   I2C1_CR1 |= I2C_CR1_SWRST;
   I2C1_CR1 &= ~I2C_CR1_SWRST;
   i2c_init();
+}
+
+void i2c_recover(void) {
+  bus_lock();
+  recover_raw();
+  bus_unlock();
 }
 
 /* Spin until a status flag appears. Bails out early on AF (the slave never
@@ -145,7 +161,7 @@ static int i2c_wait_stop_done(void) {
   while (I2C1_CR1 & I2C_CR1_STOP) {
     if (--timeout == 0) {
       note_fault(FAULT_STOP_PENDING);
-      i2c_recover();   /* a stuck STOP would fail every later transfer too */
+      recover_raw();   /* a stuck STOP would fail every later transfer too */
       return -1;
     }
   }
@@ -157,7 +173,7 @@ static int i2c_wait_bus_free(void) {
   while (I2C1_SR2 & I2C_SR2_BUSY) {
     if (--timeout == 0) {
       note_fault(FAULT_BUS_BUSY);
-      i2c_recover();
+      recover_raw();
       return (I2C1_SR2 & I2C_SR2_BUSY) ? -1 : 0;
     }
   }
@@ -191,7 +207,7 @@ int i2c_write_byte(uint8_t data) {
   return i2c_wait_flag(I2C_SR1_TXE);
 }
 
-int i2c_write_register(uint8_t dev_addr, uint8_t reg_addr, uint8_t data) {
+static int write_register_raw(uint8_t dev_addr, uint8_t reg_addr, uint8_t data) {
     cur_reg = reg_addr; cur_len = 0;
     if (i2c_wait_bus_free() != 0) return -1;
     if (i2c_start() != 0) return -1;
@@ -202,6 +218,13 @@ int i2c_write_register(uint8_t dev_addr, uint8_t reg_addr, uint8_t data) {
     return i2c_wait_stop_done();
 }
 
+int i2c_write_register(uint8_t dev_addr, uint8_t reg_addr, uint8_t data) {
+    bus_lock();
+    int rc = write_register_raw(dev_addr, reg_addr, data);
+    bus_unlock();
+    return rc;
+}
+
 /* Read len bytes starting at reg_addr.
  *
  * Reception has to be closed differently depending on how many bytes are left,
@@ -209,7 +232,7 @@ int i2c_write_register(uint8_t dev_addr, uint8_t reg_addr, uint8_t data) {
  * NACK for the final byte has to be programmed before that byte arrives.
  * RM0090 section 27.3.3 ("Master receiver") spells out three cases; all three
  * are implemented below. */
-int i2c_read_registers(uint8_t dev_addr, uint8_t reg_addr, uint8_t *buf, uint32_t len) {
+static int read_registers_raw(uint8_t dev_addr, uint8_t reg_addr, uint8_t *buf, uint32_t len) {
     if (len == 0) return -1;
     cur_reg = reg_addr; cur_len = len;
 
@@ -291,6 +314,13 @@ int i2c_read_registers(uint8_t dev_addr, uint8_t reg_addr, uint8_t *buf, uint32_
      * is pending can write the bit back after the hardware cleared it, leaving STOP stuck. */
     int rc = i2c_wait_stop_done();
     I2C1_CR1 &= ~I2C_CR1_POS;
+    return rc;
+}
+
+int i2c_read_registers(uint8_t dev_addr, uint8_t reg_addr, uint8_t *buf, uint32_t len) {
+    bus_lock();
+    int rc = read_registers_raw(dev_addr, reg_addr, buf, len);
+    bus_unlock();
     return rc;
 }
 

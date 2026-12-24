@@ -3,7 +3,7 @@
 #include "task.h"
 #include "stm32f407xx.h"
 #include "console.h"
-#include "adxl345.h"
+#include "lsm6ds3.h"
 #include "dwt.h"
 #include "probe.h"
 #include "task_logger.h"
@@ -11,23 +11,23 @@
 #include "task_infer.h"
 #include "task_accel.h"
 
-#define ACCEL_STACK_WORDS 96
+#define ACCEL_STACK_WORDS 128
 #define EXTI1_IRQN        7
 #define EXTI1_PRIORITY    5     /* the syscall ceiling: lowest value allowed to call FromISR */
 #define RATE_NOTIFY_INDEX 1     /* index 0 carries the INT1 wake-ups */
-#define DEFAULT_RATE_IDX  3     /* 5 Hz, as in v3.0 */
+#define DEFAULT_RATE_IDX  3     /* 104 Hz, the rate the plan trains at */
 #define WAKE_TIMEOUT_MS   1000
+#define SETTLE_SAMPLES    10    /* the gyro reads 0, then spikes, for ~5 samples after power-up */
 
 static StackType_t  accel_stack[ACCEL_STACK_WORDS];
 static StaticTask_t accel_tcb;
 static TaskHandle_t accel_handle;
 
-/* The sensor only offers fixed output rates, so each user rate runs the lowest
- * ODR it divides exactly and forwards every decimate-th sample. */
-static const struct { uint8_t hz; uint8_t bw_rate; uint8_t decimate; } rates[] = {
-    {   1, ADXL345_ODR_25HZ,  25 }, {   2, ADXL345_ODR_50HZ,  25 }, {   4, ADXL345_ODR_100HZ, 25 },
-    {   5, ADXL345_ODR_25HZ,   5 }, {  10, ADXL345_ODR_50HZ,   5 }, {  20, ADXL345_ODR_100HZ,  5 },
-    {  25, ADXL345_ODR_25HZ,   1 }, {  50, ADXL345_ODR_50HZ,   1 }, { 100, ADXL345_ODR_100HZ,  1 },
+/* The sensor only offers fixed output rates (26, 52, 104 Hz here), so 13 Hz runs
+ * the 26 Hz ODR and forwards every second sample. */
+static const struct { uint8_t hz; uint8_t odr; uint8_t decimate; } rates[] = {
+    {  13, LSM6DS3_ODR_26HZ,  2 }, {  26, LSM6DS3_ODR_26HZ,  1 },
+    {  52, LSM6DS3_ODR_52HZ,  1 }, { 104, LSM6DS3_ODR_104HZ, 1 },
 };
 #define N_RATES (sizeof rates / sizeof rates[0])
 
@@ -51,18 +51,19 @@ int task_accel_set_rate(uint32_t hz) {
     return -1;
 }
 
-/* INT1 stays high until the XYZ registers are read, so a missed edge would
+/* INT1 stays high until the output registers are read, so a missed edge would
  * stall the task forever; the take timeout and the read it triggers recover. */
 static void accel_task(void *arg) {
     (void)arg;
-    int16_t x, y, z;
+    lsm6ds3_sample_t s;
     uint32_t count = 0;
     uint32_t seq = 0;
     unsigned rate_idx = DEFAULT_RATE_IDX;
+    unsigned settle = SETTLE_SAMPLES;
 
     current_rate_hz = rates[rate_idx].hz;
-    adxl345_start_data_ready(rates[rate_idx].bw_rate);
-    adxl345_read_xyz(&x, &y, &z);
+    lsm6ds3_start(rates[rate_idx].odr);
+    lsm6ds3_read(&s);
 
     for (;;) {
         uint32_t n = ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(WAKE_TIMEOUT_MS));
@@ -75,19 +76,22 @@ static void accel_task(void *arg) {
         uint32_t new_idx;
         if (xTaskNotifyWaitIndexed(RATE_NOTIFY_INDEX, 0, 0xFFFFFFFFu, &new_idx, 0) == pdTRUE) {
             rate_idx = new_idx;
-            adxl345_start_data_ready(rates[rate_idx].bw_rate);
+            lsm6ds3_start(rates[rate_idx].odr);
             current_rate_hz = rates[rate_idx].hz;
             count = 0;
+            settle = SETTLE_SAMPLES;
         }
 
         uint32_t t_cyc = dwt_cycles();
         PROBE_SAMPLE_SET();
-        adxl345_read_xyz(&x, &y, &z);
+        int rc = lsm6ds3_read(&s);
         PROBE_SAMPLE_CLR();
+        if (rc != 0) continue;
+        if (settle > 0) { settle--; continue; }
         if (n == 0 || ++count % rates[rate_idx].decimate != 0) continue;
 
         log_msg_t m = { .type = LOG_MSG_ACCEL, .label = label_get(), .seq = seq++, .t_cyc = t_cyc,
-                        .u.accel = { x, y, z } };
+                        .u.accel = { s.ax, s.ay, s.az, s.gx, s.gy, s.gz } };
         logger_post(&m);
         infer_post(&m);
     }

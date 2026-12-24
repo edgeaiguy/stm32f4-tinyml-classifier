@@ -18,7 +18,7 @@ typedef struct {
     uint32_t seq;
     uint32_t t_cyc;
     union {
-        struct { int16_t x, y, z; }                  accel;   /* raw LSB, 256 LSB/g */
+        struct { int16_t x, y, z, gx, gy, gz; }      accel;   /* raw LSM6DS3 counts, see lsm6ds3.h */
         struct { int32_t temp_c100; uint32_t press_q24_8; }  env;
     } u;
 } log_msg_t;

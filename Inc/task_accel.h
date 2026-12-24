@@ -1,14 +1,14 @@
 #ifndef TASK_ACCEL_H
 #define TASK_ACCEL_H
 
-/* Creates accel_task at priority 4 and arms EXTI1 (ADXL345 INT1 on PD1). It
- * owns SPI1 from here on. Call from a task, after adxl345_init(). */
+/* Creates accel_task at priority 4 and arms EXTI1 (LSM6DS3 INT1 on PD1). The task
+ * reads the IMU over I2C1 from here on. Call from a task, after lsm6ds3_init(). */
 void task_accel_start(void);
 
 #include <stdint.h>
 
-/* Sets the sample rate if hz is in the supported set (1, 2, 4, 5, 10, 20, 25, 50,
- * 100). Returns 0 if accepted, -1 if not. Takes effect on the next sample. */
+/* Sets the sample rate if hz is in the supported set (13, 26, 52, 104). Returns 0
+ * if accepted, -1 if not. Takes effect on the next sample. */
 int task_accel_set_rate(uint32_t hz);
 
 /* The rate accel_task is currently running at. */

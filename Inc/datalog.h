@@ -9,7 +9,8 @@ typedef struct {
     int32_t  temp_c100;    /* hundredths of a degree C */
     uint32_t press_q24_8;  /* Pa in Q24.8 */
     uint8_t  label;        /* class index, 0 writes an empty column */
-    int16_t  x, y, z;      /* raw ADXL345 counts, 256 LSB/g */
+    int16_t  x, y, z;      /* raw LSM6DS3 accel counts */
+    int16_t  gx, gy, gz;   /* raw LSM6DS3 gyro counts */
 } datalog_row_t;
 
 /* Mount the card and open the next unused LOGnnnnn.CSV with a header row.

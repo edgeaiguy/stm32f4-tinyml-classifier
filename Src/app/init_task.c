@@ -5,7 +5,6 @@
 #include "spi.h"
 #include "rtc.h"
 #include "bmp280.h"
-#include "adxl345.h"
 #include "lsm6ds3.h"
 #include "sdcard.h"
 #include "datalog.h"
@@ -25,32 +24,22 @@ static StaticTask_t init_tcb;
 
 static bmp280_calib_t calib;
 
-/* Prints 5 s of readings so a still board (about 1 g on one axis, gyro near zero) and a moved one can be eyeballed. */
+/* Retries instead of halting so a terminal attached after reset still sees the failure. */
 static void imu_bringup(void) {
+    console_printf("Initializing LSM6DS3...\r\n");
     uint8_t id = 0;
-    if (lsm6ds3_read_id(&id) != 0) {
-        console_printf("IMU: no ACK at 0x%02X - check power, SDA/SCL, SA0, CS\r\n", LSM6DS3_ADDR);
+    while (lsm6ds3_read_id(&id) != 0 || (id != LSM6DS3_WHO_AM_I_VAL && id != LSM6DS3_WHO_AM_I_VAL + 1)) {
+        console_printf("LSM6DS3 not responding at 0x%02X (WHO_AM_I 0x%02X) - check power, SDA/SCL, SA0, CS\r\n",
+                       LSM6DS3_ADDR, id);
         i2c_clear_fault();
-        return;
+        vTaskDelay(pdMS_TO_TICKS(1000));
     }
-    console_printf("IMU at 0x%02X: WHO_AM_I 0x%02X (expect 0x%02X)\r\n", LSM6DS3_ADDR, id, LSM6DS3_WHO_AM_I_VAL);
-    if (lsm6ds3_init() != 0) {
-        console_printf("IMU: init failed\r\n");
+    console_printf("LSM6DS3 WHO_AM_I: 0x%02X (expect 0x%02X)\r\n", id, LSM6DS3_WHO_AM_I_VAL);
+    while (lsm6ds3_init() != 0) {
+        console_printf("LSM6DS3 init failed - retrying\r\n");
         i2c_clear_fault();
-        return;
+        vTaskDelay(pdMS_TO_TICKS(1000));
     }
-    for (int i = 0; i < 20; i++) {
-        vTaskDelay(pdMS_TO_TICKS(250));
-        lsm6ds3_sample_t s;
-        if (lsm6ds3_data_ready() != 1 || lsm6ds3_read(&s) != 0) {
-            console_printf("IMU: no sample\r\n");
-            continue;
-        }
-        console_printf("imu: a %ld %ld %ld mg  g %ld %ld %ld mdps\r\n",
-                       (long)LSM6DS3_ACCEL_MG(s.ax), (long)LSM6DS3_ACCEL_MG(s.ay), (long)LSM6DS3_ACCEL_MG(s.az),
-                       (long)LSM6DS3_GYRO_MDPS(s.gx), (long)LSM6DS3_GYRO_MDPS(s.gy), (long)LSM6DS3_GYRO_MDPS(s.gz));
-    }
-    i2c_clear_fault();
 }
 
 /* Halts on failure: there is nothing worth logging from a sensor that never answered. */
@@ -77,29 +66,6 @@ static void bmp280_bringup(void) {
     console_printf("calib: T1=%u T2=%d T3=%d\r\n", calib.dig_T1, calib.dig_T2, calib.dig_T3);
 }
 
-/* Five identical reads mean every other slave on the bus is really parked off MISO. */
-static int adxl345_devid_ok(void) {
-    int stable = 1;
-    console_printf("DEVID:");
-    for (int i = 0; i < 5; i++) {
-        uint8_t id = adxl345_read_register(ADXL345_DEVID_REG);
-        console_printf(" 0x%02X", id);
-        if (id != ADXL345_DEVID) stable = 0;
-    }
-    console_printf("   (expect 0x%02X)\r\n", ADXL345_DEVID);
-    return stable;
-}
-
-/* Retries instead of halting so a terminal attached after reset still sees the failure. */
-static void adxl345_bringup(void) {
-    console_printf("Initializing ADXL345...\r\n");
-    while (!adxl345_devid_ok()) {
-        console_printf("ADXL345 not responding - check the CS wire on PE2\r\n");
-        vTaskDelay(pdMS_TO_TICKS(1000));
-    }
-    adxl345_init();
-}
-
 static void sdcard_bringup(void) {
     console_printf("Initializing SD card...\r\n");
 
@@ -117,12 +83,6 @@ static void sdcard_bringup(void) {
         for (;;) {}
     }
     console_printf("block 0 signature: 0x%02X%02X (expect 0x55AA)\r\n", block[510], block[511]);
-
-    console_printf("post-SD ");
-    if (!adxl345_devid_ok()) {
-        console_printf("ADXL345 lost after SD init - the two buses are interfering\r\n");
-        for (;;) {}
-    }
 }
 
 /* Opened here, before any producer runs, so startup never shows up as dropped samples. */
@@ -141,7 +101,6 @@ static void init_task(void *arg) {
     (void)arg;
 
     i2c_init();
-    spi_init();
     spi2_init();
 
     console_printf("\r\n");
@@ -158,7 +117,6 @@ static void init_task(void *arg) {
 
     bmp280_bringup();
     imu_bringup();
-    adxl345_bringup();
     sdcard_bringup();
     datalog_bringup();
 
